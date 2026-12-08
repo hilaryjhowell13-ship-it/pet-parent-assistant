@@ -4,11 +4,11 @@ export default async function handler(request, response) {
     return response.status(405).json({ error: "Method not allowed." });
   }
 
-  const token = process.env.NEON_AI_GATEWAY_TOKEN;
-  const baseUrl = process.env.NEON_AI_GATEWAY_BASE_URL;
+  const token = process.env.AI_GATEWAY_API_KEY;
+  const baseUrl = process.env.AI_GATEWAY_BASE_URL;
   if (!token || !baseUrl) {
     return response.status(503).json({
-      error: "The AI assistant is not configured yet. The Neon AI Gateway token and base URL must be added to Vercel."
+      error: "The AI assistant is not configured yet. The AI Gateway API key and base URL must be added to Vercel as AI_GATEWAY_API_KEY and AI_GATEWAY_BASE_URL."
     });
   }
 
