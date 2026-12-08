@@ -1,7 +1,14 @@
-import { createAuthClient } from "@neon/auth";
+import { createClient } from "@neondatabase/neon-js";
 
 const authUrl = import.meta.env.VITE_NEON_AUTH_URL;
+const dataApiUrl = import.meta.env.VITE_NEON_DATA_API_URL;
 
-export const authClient = authUrl
-  ? createAuthClient(authUrl)
+export const neonClient = authUrl && dataApiUrl
+  ? createClient({
+      auth: { url: authUrl },
+      dataApi: { url: dataApiUrl },
+    })
   : null;
+
+export const authClient = neonClient?.auth ?? null;
+export const dataClient = neonClient;
