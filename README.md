@@ -1,12 +1,21 @@
 # Pet Parent Assistant
 
-A simple one-page landing page for an AI-powered pet care app. Built with plain HTML and CSS.
+A React app for organizing pet profiles, care schedules, and household pet supplies.
 
-## Files
-- `index.html` – page content
-- `styles.css` – all styling
+## Tech
+- React + Vite
+- Neon Auth for sign-up and login
+- Neon Data API for user-owned pet, care-task, and supply records
 
-## Preview locally
-Double-click `index.html`, or run `python3 -m http.server 8000` in this folder and open http://localhost:8000.
+## Development
+```bash
+npm install
+npm run dev
+```
 
-Created by Hilary Howell.
+## Environment variables
+Set these in Vercel for the relevant deployment environments:
+- `VITE_NEON_AUTH_URL`
+- `VITE_NEON_DATA_API_URL`
+
+The database schema is in `database/schema.sql`.
