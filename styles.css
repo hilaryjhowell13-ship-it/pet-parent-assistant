@@ -306,3 +306,18 @@ a:focus-visible, .button:focus-visible {
   .dashboard-grid { grid-template-columns: 1fr; }
   .dash-panel { padding: 20px; }
 }
+
+
+/* Pet-care AI assistant */
+.ai-panel { grid-column: 1 / -1; }
+.ai-intro { color: var(--ink-soft); margin-bottom: 12px; }
+.ai-form { display: grid; gap: 10px; max-width: 760px; }
+.ai-form label { font-size: .9rem; font-weight: 800; }
+.ai-form textarea { width: 100%; padding: 13px 14px; border: 1px solid #D9DFEE; border-radius: 12px; color: var(--ink); font: inherit; resize: vertical; }
+.ai-form textarea:focus { outline: 3px solid rgba(79,99,216,.16); border-color: var(--brand); }
+.ai-form .button { justify-self: start; }
+.ai-answer { margin-top: 18px; padding: 18px; background: #EEF4FF; border-radius: 14px; white-space: pre-wrap; }
+.ai-answer strong { display: block; margin-bottom: 8px; }
+.ai-error { margin-top: 14px; color: #A33B4A; overflow-wrap: anywhere; }
+.ai-disclaimer { margin-top: 14px; color: var(--ink-soft); font-size: .82rem; }
+@media (max-width: 760px) { .ai-panel { grid-column: auto; } }
