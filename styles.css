@@ -178,3 +178,81 @@ a:focus-visible, .button:focus-visible {
   html { scroll-behavior: auto; }
   .button { transition: none; }
 }
+
+
+/* Account sign-up and login preview */
+.nav-actions { display: flex; align-items: center; gap: 26px; }
+.account-section {
+  background: #F4F8FF;
+  padding: 76px 24px;
+  scroll-margin-top: 24px;
+}
+.account-card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 38px;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 14px 40px rgba(38, 50, 75, .10);
+}
+.eyebrow {
+  color: var(--brand);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  margin-bottom: 10px;
+}
+.account-card h2 { font-size: 2rem; margin-bottom: 8px; }
+.account-intro { color: var(--ink-soft); margin-bottom: 22px; }
+.account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: #F0F3FC;
+  margin-bottom: 22px;
+}
+.account-tab {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.account-tab.active { background: #fff; color: var(--brand); box-shadow: 0 2px 8px rgba(38,50,75,.08); }
+.account-card form { display: grid; gap: 9px; }
+.account-card label { font-weight: 800; font-size: .92rem; }
+.account-card input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #D9DFEE;
+  border-radius: 12px;
+  color: var(--ink);
+  font: inherit;
+  margin-bottom: 8px;
+}
+.account-card input:focus { outline: 3px solid rgba(79,99,216,.18); border-color: var(--brand); }
+.account-submit { border: 0; cursor: pointer; margin-top: 8px; }
+.form-message { min-height: 1.5em; color: var(--ink-soft); font-size: .9rem; }
+.account-switch { text-align: center; margin-top: 16px; color: var(--ink-soft); font-size: .92rem; }
+.account-switch button {
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.prototype-note { margin-top: 18px; color: #727D95; font-size: .78rem; text-align: center; }
+[hidden] { display: none !important; }
+
+@media (max-width: 760px) {
+  .nav-actions { gap: 14px; }
+  .account-section { padding: 48px 18px; }
+  .account-card { padding: 26px 20px; }
+}
