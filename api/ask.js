@@ -53,6 +53,9 @@ export default async function handler(request, response) {
     }
     return response.status(200).json({ answer: answer.trim() });
   } catch (error) {
-    return response.status(500).json({ error: "Something went wrong while contacting the pet-care assistant." });
+    console.error("Pet-care AI gateway request failed:", error?.name, error?.message);
+    return response.status(500).json({
+      error: "The server could not reach the AI Gateway. " + (error?.message || "Unknown network error.")
+    });
   }
 }
