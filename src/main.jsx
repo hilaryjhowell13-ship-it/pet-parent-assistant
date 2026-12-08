@@ -12,6 +12,10 @@ function PetDashboard({ user, onLogout }) {
   const [petForm, setPetForm] = useState({ name: "", species: "Dog", breed: "", birthday: "", notes: "" });
   const [taskForm, setTaskForm] = useState({ pet_id: "", title: "", task_type: "Feeding", due_at: "" });
   const [supplyForm, setSupplyForm] = useState({ pet_id: "", name: "", quantity: "1", unit: "items", low_at: "1" });
+  const [aiQuestion, setAiQuestion] = useState("");
+  const [aiAnswer, setAiAnswer] = useState("");
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiError, setAiError] = useState("");
 
   async function loadData() {
     if (!dataClient) { setMessage("The database connection is not configured yet."); setLoading(false); return; }
@@ -91,6 +95,26 @@ function PetDashboard({ user, onLogout }) {
     else { await loadData(); setMessage("Pet deleted."); }
   }
 
+  async function askAssistant(event) {
+    event.preventDefault();
+    if (!aiQuestion.trim()) return;
+    setAiBusy(true); setAiError(""); setAiAnswer("");
+    try {
+      const context = pets.map(p => `${p.name} (${p.species}${p.breed ? ", " + p.breed : ""})`).join("; ");
+      const result = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: aiQuestion.trim(), petContext: context })
+      });
+      const payload = await result.json();
+      if (!result.ok) throw new Error(payload.error || "The assistant couldn't answer right now.");
+      setAiAnswer(payload.answer);
+      setAiQuestion("");
+    } catch (error) {
+      setAiError(error.message || "The assistant couldn't answer right now.");
+    } finally { setAiBusy(false); }
+  }
+
   const petName = id => pets.find(p => p.id === id)?.name || "Pet";
   const pendingTasks = tasks.filter(task => !task.completed);
 
@@ -120,6 +144,18 @@ function PetDashboard({ user, onLogout }) {
           <form className="dash-form" onSubmit={addSupply}><h4>Track a supply</h4><label>Supply name<input required value={supplyForm.name} onChange={e => setSupplyForm({...supplyForm,name:e.target.value})} placeholder="e.g. Dry food" /></label><label>For a pet (optional)<select value={supplyForm.pet_id} onChange={e => setSupplyForm({...supplyForm,pet_id:e.target.value})}><option value="">Shared / all pets</option>{pets.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label><div className="form-two"><label>Quantity<input type="number" min="0" step="any" required value={supplyForm.quantity} onChange={e => setSupplyForm({...supplyForm,quantity:e.target.value})} /></label><label>Unit<input value={supplyForm.unit} onChange={e => setSupplyForm({...supplyForm,unit:e.target.value})} placeholder="bags, cans..." /></label></div><label>Low-stock alert at<input type="number" min="0" step="any" value={supplyForm.low_at} onChange={e => setSupplyForm({...supplyForm,low_at:e.target.value})} /></label><button className="button account-submit" disabled={saving}>Add supply</button></form>
         </section>
       </div>
+      <section className="dash-panel ai-panel">
+        <div className="panel-title"><h3>💬 Ask the pet-care assistant</h3><span>General guidance</span></div>
+        <p className="ai-intro">Have a question about routines, enrichment, grooming, or everyday pet care? Ask here.</p>
+        <form className="ai-form" onSubmit={askAssistant}>
+          <label htmlFor="ai-question">Your question</label>
+          <textarea id="ai-question" rows="3" maxLength="1200" value={aiQuestion} onChange={e => setAiQuestion(e.target.value)} placeholder="e.g. What are some ways to keep my dog mentally stimulated indoors?" required />
+          <button className="button account-submit" disabled={aiBusy || !aiQuestion.trim()}>{aiBusy ? "Thinking..." : "Ask assistant"}</button>
+        </form>
+        {aiError && <p className="ai-error" role="alert">{aiError}</p>}
+        {aiAnswer && <div className="ai-answer"><strong>Assistant's answer</strong><p>{aiAnswer}</p></div>}
+        <p className="ai-disclaimer">This assistant provides general information, not veterinary diagnosis or treatment. Contact a veterinarian for medical concerns and urgent symptoms.</p>
+      </section>
       <p className="dashboard-footnote">Pet Parent Assistant provides general pet-care organization and guidance, not veterinary advice.</p>
     </>}
   </section>;
