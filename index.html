@@ -23,7 +23,7 @@
       </svg>
       Pet Parent Assistant
     </a>
-    <a class="nav-link" href="#features">Features</a>
+    <nav class="nav-actions"><a class="nav-link" href="#features">Features</a><a class="nav-link" href="#account" id="nav-account">Log in</a></nav>
   </header>
 
   <main id="top">
@@ -31,7 +31,7 @@
       <div class="hero-text">
         <h1>Happy pets start with a little planning.</h1>
         <p class="lead">Pet Parent Assistant is an AI-powered app that keeps feeding times, daily care, and supplies in one place, so you always know what your pet needs next.</p>
-        <a class="button" href="#get-started">Get Started</a>
+        <a class="button" href="#account" data-open-account="signup">Get Started</a>
       </div>
 
       <div class="hero-art" aria-hidden="true">
@@ -105,7 +105,30 @@
     <section class="cta" id="get-started">
       <h2>Ready to make pet care easier?</h2>
       <p>Start organizing your pet's day in a few minutes.</p>
-      <a class="button" href="#top">Get Started</a>
+      <a class="button" href="#account" data-open-account="signup">Create your free account</a>
+    </section>
+    <section class="account-section" id="account">
+      <div class="account-card">
+        <p class="eyebrow">WELCOME, PET PARENT</p>
+        <h2 id="account-title">Create your account</h2>
+        <p class="account-intro" id="account-intro">Start keeping your pet's care routine in one happy place.</p>
+        <div class="account-tabs" role="tablist" aria-label="Account options">
+          <button class="account-tab active" type="button" id="signup-tab" aria-selected="true">Sign up</button>
+          <button class="account-tab" type="button" id="login-tab" aria-selected="false">Log in</button>
+        </div>
+        <form id="account-form">
+          <label for="account-name" id="name-label">Your name</label>
+          <input id="account-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jamie" required>
+          <label for="account-email">Email address</label>
+          <input id="account-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label for="account-password">Password</label>
+          <input id="account-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+          <button class="button account-submit" type="submit" id="account-submit">Create account</button>
+          <p class="form-message" id="account-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="account-switch" id="account-switch">Already have an account? <button type="button" id="switch-login">Log in</button></p>
+        <p class="prototype-note">Account setup preview — secure account storage will be connected next.</p>
+      </div>
     </section>
   </main>
 
@@ -113,5 +136,54 @@
     <p>Pet Parent Assistant &copy; 2026 &middot; Created by <strong>Hilary Howell</strong></p>
   </footer>
 
+<script>
+(() => {
+  const form = document.getElementById("account-form");
+  if (!form) return;
+  const title = document.getElementById("account-title");
+  const intro = document.getElementById("account-intro");
+  const nameInput = document.getElementById("account-name");
+  const nameLabel = document.getElementById("name-label");
+  const password = document.getElementById("account-password");
+  const submit = document.getElementById("account-submit");
+  const message = document.getElementById("account-message");
+  const switchText = document.getElementById("account-switch");
+  const signupTab = document.getElementById("signup-tab");
+  const loginTab = document.getElementById("login-tab");
+  let mode = "signup";
+  function setMode(nextMode) {
+    mode = nextMode;
+    const signup = mode === "signup";
+    title.textContent = signup ? "Create your account" : "Welcome back";
+    intro.textContent = signup ? "Start keeping your pet's care routine in one happy place." : "Log in to continue caring for your best friend.";
+    nameInput.hidden = !signup;
+    nameInput.required = signup;
+    nameLabel.hidden = !signup;
+    password.autocomplete = signup ? "new-password" : "current-password";
+    submit.textContent = signup ? "Create account" : "Log in";
+    signupTab.classList.toggle("active", signup);
+    loginTab.classList.toggle("active", !signup);
+    signupTab.setAttribute("aria-selected", String(signup));
+    loginTab.setAttribute("aria-selected", String(!signup));
+    switchText.innerHTML = signup
+      ? 'Already have an account? <button type="button" id="switch-login">Log in</button>'
+      : 'New to Pet Parent Assistant? <button type="button" id="switch-signup">Create an account</button>';
+    document.getElementById("switch-login")?.addEventListener("click", () => setMode("login"));
+    document.getElementById("switch-signup")?.addEventListener("click", () => setMode("signup"));
+    message.textContent = "";
+  }
+  signupTab.addEventListener("click", () => setMode("signup"));
+  loginTab.addEventListener("click", () => setMode("login"));
+  document.getElementById("nav-account").addEventListener("click", () => setMode("login"));
+  document.querySelectorAll('[data-open-account="signup"]').forEach(button => {
+    button.addEventListener("click", () => setMode("signup"));
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    message.textContent = "This preview form is ready for the Neon authentication connection. No account has been created yet.";
+  });
+  setMode("signup");
+})();
+</script>
 </body>
 </html>
